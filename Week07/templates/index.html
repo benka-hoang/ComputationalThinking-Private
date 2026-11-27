@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolyglotForum — Learn Languages Through Real Discussions</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-logo">PF</span>
+        <div>
+          <h1>PolyglotForum</h1>
+          <p>Discussions with adjustable word immersion</p>
+        </div>
+      </div>
+
+      <div class="immersion-bar" aria-label="Translation and immersion controls">
+        <div class="control-group">
+          <label for="targetLangSelect">Translate to</label>
+          <select id="targetLangSelect"></select>
+        </div>
+
+        <div class="control-group slider-group">
+          <div class="slider-header">
+            <label for="percentSlider">Word Immersion</label>
+            <span id="percentBadge" class="percent-badge">30%</span>
+          </div>
+          <input id="percentSlider" type="range" min="0" max="100" step="5" value="30" />
+          <div class="preset-pills" id="presetPills">
+            <button type="button" data-pct="0">0%</button>
+            <button type="button" data-pct="25">25%</button>
+            <button type="button" data-pct="50">50%</button>
+            <button type="button" data-pct="75">75%</button>
+            <button type="button" data-pct="100">100%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="openVocabBtn" class="btn btn-secondary" type="button">
+          Vocab Bank <span id="vocabCount" class="count-pill">0</span>
+        </button>
+        <button id="openNewPostBtn" class="btn btn-primary" type="button">+ New Post</button>
+        <button id="openAuthBtn" class="btn btn-ghost" type="button">Sign In</button>
+        <div id="userChip" class="user-chip hidden">
+          <span id="userNameDisplay"></span>
+          <button id="logoutBtn" class="btn-link" type="button">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <label class="field-label" for="searchInput">Search Discussions</label>
+        <input id="searchInput" class="input" type="search" placeholder="Search title, text, author..." />
+
+        <div class="sidebar-section">
+          <span class="field-label">Topics</span>
+          <div id="categoryList" class="category-list"></div>
+        </div>
+
+        <label class="toggle-row">
+          <input id="autoImmerseToggle" type="checkbox" checked />
+          <span>Auto-immerse visible posts</span>
+        </label>
+      </section>
+
+      <section class="panel guide-panel">
+        <h3>How Word Immersion Works</h3>
+        <ul>
+          <li><strong>0%</strong>: Pure original language post.</li>
+          <li><strong>1%–99%</strong>: Translates that percentage of words inline using <code>py-googletrans</code> so you learn vocabulary in context.</li>
+          <li><strong>100%</strong>: Full natural sentence translation.</li>
+          <li><strong>Click any highlighted word</strong> to save it to your Vocab Bank!</li>
+        </ul>
+      </section>
+
+      <section class="panel playground-panel">
+        <h3>Quick Immersion Sandbox</h3>
+        <textarea id="sandboxInput" class="input" rows="3" placeholder="Paste any sentence to test percentage translation..."></textarea>
+        <div class="sandbox-actions">
+          <button id="sandboxBtn" class="btn btn-secondary btn-sm" type="button">Test Immersion</button>
+          <span id="sandboxMeta" class="muted-small"></span>
+        </div>
+        <div id="sandboxOutput" class="sandbox-output hidden"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="feedView">
+        <div class="content-header">
+          <div>
+            <h2 id="feedHeading">All Discussions</h2>
+            <p id="feedSubheading" class="muted">Hover highlighted words to see originals; click to save.</p>
+          </div>
+          <span id="feedCount" class="muted-small"></span>
+        </div>
+        <div id="postsList" class="posts-list"></div>
+      </div>
+
+      <div id="detailView" class="hidden">
+        <button id="backToFeedBtn" class="btn btn-ghost btn-sm" type="button">← Back to Discussions</button>
+        <article id="postDetailCard" class="post-detail-card"></article>
+
+        <section class="comments-section">
+          <h3>Discussion Replies</h3>
+          <div id="commentsList" class="comments-list"></div>
+
+          <form id="commentForm" class="comment-form panel">
+            <h4>Add a Reply</h4>
+            <div id="commentAuthorRow" class="form-row">
+              <label for="commentAuthorInput">Display Name</label>
+              <input id="commentAuthorInput" class="input" type="text" placeholder="Guest Learner" />
+            </div>
+            <div class="form-row">
+              <div class="row-between">
+                <label for="commentBodyInput">Your Reply (any language)</label>
+                <span id="commentDetectBadge" class="lang-badge hidden"></span>
+              </div>
+              <textarea id="commentBodyInput" class="input" rows="3" required placeholder="Write a comment in English, Vietnamese, Spanish..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Post Reply</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- New Post Modal -->
+  <div id="newPostModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Forum Post</h3>
+        <button class="close-btn" data-close="newPostModal" type="button">&times;</button>
+      </div>
+      <form id="newPostForm">
+        <div id="postAuthorRow" class="form-row">
+          <label for="postAuthorInput">Author Name</label>
+          <input id="postAuthorInput" class="input" type="text" placeholder="Guest Learner" />
+        </div>
+        <div class="form-row">
+          <label for="postCategorySelect">Category</label>
+          <select id="postCategorySelect" class="input"></select>
+        </div>
+        <div class="form-row">
+          <label for="postTitleInput">Title</label>
+          <input id="postTitleInput" class="input" type="text" required placeholder="What would you like to discuss?" />
+        </div>
+        <div class="form-row">
+          <div class="row-between">
+            <label for="postBodyInput">Body (auto-detects language)</label>
+            <span id="postDetectBadge" class="lang-badge hidden"></span>
+          </div>
+          <textarea id="postBodyInput" class="input" rows="5" required placeholder="Write your post in any language..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close="newPostModal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Sign In</h3>
+        <button class="close-btn" data-close="authModal" type="button">&times;</button>
+      </div>
+      <div class="auth-tabs">
+        <button id="loginTabBtn" class="tab-btn active" type="button">Sign In</button>
+        <button id="registerTabBtn" class="tab-btn" type="button">Create Account</button>
+      </div>
+      <form id="authForm">
+        <div class="form-row">
+          <label for="authUsername">Username</label>
+          <input id="authUsername" class="input" type="text" required minlength="2" />
+        </div>
+        <div class="form-row">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" class="input" type="password" required minlength="4" />
+        </div>
+        <p id="authError" class="error-text hidden"></p>
+        <div class="modal-footer">
+          <button class="btn btn-primary full-width" type="submit" id="authSubmitBtn">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vocab Bank Modal -->
+  <div id="vocabModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>My Vocabulary Bank</h3>
+        <button class="close-btn" data-close="vocabModal" type="button">&times;</button>
+      </div>
+      <div class="vocab-toolbar">
+        <span id="vocabSummary" class="muted"></span>
+        <button id="flashcardToggleBtn" class="btn btn-secondary btn-sm" type="button">Flashcard Practice</button>
+      </div>
+      <div id="flashcardArea" class="flashcard-area hidden">
+        <div id="flashcardBox" class="flashcard-box" tabindex="0" role="button">
+          <div id="flashcardFront" class="flashcard-word"></div>
+          <div id="flashcardHint" class="muted-small">Click card to reveal meaning</div>
+          <div id="flashcardBack" class="flashcard-back hidden"></div>
+        </div>
+        <div class="flashcard-controls">
+          <button id="prevCardBtn" class="btn btn-ghost btn-sm" type="button">← Previous</button>
+          <span id="cardCounter" class="muted-small"></span>
+          <button id="nextCardBtn" class="btn btn-ghost btn-sm" type="button">Next →</button>
+        </div>
+      </div>
+      <div id="vocabList" class="vocab-list"></div>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip & Toast -->
+  <div id="wordTooltip" class="word-tooltip hidden" role="tooltip"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
