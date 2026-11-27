@@ -1,0 +1,4 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+googletrans==4.0.0rc1
+pytest>=8.0.0
