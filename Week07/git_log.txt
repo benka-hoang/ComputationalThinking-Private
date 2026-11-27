@@ -1,0 +1,56 @@
+﻿commit 90e866be96a885dfba00a07fcaa9f02ab4043a68
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:46:45 2026 +0700
+
+    add - Week07: Fix googletrans service URLs and add documentation in MD and PDF
+
+ Week07/AI_DECLARATION.md     |  31 +++++++++++++++++++++++++++++
+ Week07/AI_DECLARATION.pdf    | Bin 0 -> 99423 bytes
+ Week07/EXPLANATION.md        |  45 +++++++++++++++++++++++++++++++++++++++++++
+ Week07/EXPLANATION.pdf       | Bin 0 -> 122592 bytes
+ Week07/README.md             |  30 +++++++++++++++++++++++++++++
+ Week07/translator_service.py |   2 +-
+ 6 files changed, 107 insertions(+), 1 deletion(-)
+
+commit cb830a5358e91f400fc786e58f499616ca3d6ab7
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:45:09 2026 +0700
+
+    add - Week07: Create forum UI with live percentage immersion slider and vocab bank
+
+ Week07/static/app.js        | 860 ++++++++++++++++++++++++++++++++++++++++++++
+ Week07/static/styles.css    | 725 +++++++++++++++++++++++++++++++++++++
+ Week07/templates/index.html | 230 ++++++++++++
+ 3 files changed, 1815 insertions(+)
+
+commit f54a243fd67508b0bc37f4cf22b101830304cfe3
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:43:51 2026 +0700
+
+    add - Week07: Implement FastAPI backend and integration tests
+
+ Week07/app.py      | 362 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Week07/test_app.py | 152 ++++++++++++++++++++++
+ 2 files changed, 514 insertions(+)
+
+commit fa6cc3907f72113064c9c58d1354f1b57b13df3d
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:43:10 2026 +0700
+
+    add - Week07: Add SQLite persistence layer and multilingual seed posts
+
+ Week07/db.py        | 460 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Week07/seed_data.py | 120 ++++++++++++++
+ 2 files changed, 580 insertions(+)
+
+commit c036bae0a9b483a0660a75953eaf2a145e44fbe3
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:42:18 2026 +0700
+
+    add - Week07: Implement translation service and percentage word-blending tests
+
+ Week07/.gitignore                 |   6 +
+ Week07/requirements.txt           |   4 +
+ Week07/test_translator_service.py | 125 ++++++++++++
+ Week07/translator_service.py      | 396 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 531 insertions(+)
