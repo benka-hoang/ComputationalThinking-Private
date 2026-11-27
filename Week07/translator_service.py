@@ -155,7 +155,7 @@ class TranslatorService:
         max_retries: int = 2,
     ) -> None:
         self._translator = translator or Translator(
-            service_urls=["translate.googleapis.com", "translate.google.com"]
+            service_urls=["translate.google.com", "translate.google.co.uk", "translate.google.co.jp"]
         )
         self._cache_get = cache_get
         self._cache_set = cache_set
