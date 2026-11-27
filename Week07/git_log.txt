@@ -1,4 +1,23 @@
-﻿commit 90e866be96a885dfba00a07fcaa9f02ab4043a68
+﻿commit d0f473c50140f607445756596281a338222bd81f
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:47:07 2026 +0700
+
+    add - Week07: Polish PDF formatting for explanation and AI declaration
+
+ Week07/AI_DECLARATION.pdf | Bin 99423 -> 99434 bytes
+ Week07/EXPLANATION.pdf    | Bin 122592 -> 133245 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 99379b53ed1b09284e82fbe949a55f0b44a44c58
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Nov 27 23:46:45 2026 +0700
+
+    add - Week07: Export git commit history log
+
+ Week07/git_log.txt | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+
+commit 90e866be96a885dfba00a07fcaa9f02ab4043a68
 Author: benka-hoang <hoangthiennhan777@gmail.com>
 Date:   Fri Nov 27 23:46:45 2026 +0700
 
