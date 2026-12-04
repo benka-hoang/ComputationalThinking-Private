@@ -1,0 +1,32 @@
+﻿commit ee68a3b23a8cec525f88766dea5e020597c7dd90
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Dec 4 23:31:50 2026 +0700
+
+    add - Week08: Add documentation in MD and PDF
+
+ Week08/AI_DECLARATION.md  |  29 +++++++++++++++++++++++++++++
+ Week08/AI_DECLARATION.pdf | Bin 0 -> 95673 bytes
+ Week08/EXPLANATION.md     |  36 ++++++++++++++++++++++++++++++++++++
+ Week08/EXPLANATION.pdf    | Bin 0 -> 139410 bytes
+ Week08/README.md          |  26 ++++++++++++++++++++++++++
+ 5 files changed, 91 insertions(+)
+
+commit 579913434f34e455f00a160415b6310ead67179c
+Author: benka-hoang <hoangthiennhan777@gmail.com>
+Date:   Fri Dec 4 23:27:51 2026 +0700
+
+    add - Week 06: Source code + Document for week 06 (Hugging Face API -> Classify Comment)
+
+ Week08/.gitignore                             |   6 +
+ Week08/CT - HuggingFace Inference API.docx.md | 537 ++++++++++++++++++++++++++
+ Week08/Lab08-Hugging Face API.pdf             | Bin 0 -> 118629 bytes
+ Week08/app.py                                 | 136 +++++++
+ Week08/authentication_testing.py              |  13 +
+ Week08/requirements.txt                       |   9 +
+ Week08/sample_comments.csv                    |   9 +
+ Week08/sentiment_service.py                   | 207 ++++++++++
+ Week08/static/app.js                          | 341 ++++++++++++++++
+ Week08/static/styles.css                      | 449 +++++++++++++++++++++
+ Week08/templates/index.html                   | 140 +++++++
+ Week08/test_app.py                            | 124 ++++++
+ 12 files changed, 1971 insertions(+)
