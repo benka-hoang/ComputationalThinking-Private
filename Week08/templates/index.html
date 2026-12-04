@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comment Sentiment Classifier</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Comment Sentiment Classifier</h1>
+        <p class="subtitle">Classify comments as <strong>Positive</strong> or <strong>Negative</strong> one by one or in bulk via CSV.</p>
+      </div>
+      <span class="model-pill" id="model-badge" title="Active Hugging Face model">Hugging Face Model</span>
+    </header>
+
+    <nav class="tabs" aria-label="Classification Mode">
+      <button type="button" class="tab active" data-tab="single">Single Comment</button>
+      <button type="button" class="tab" data-tab="csv">Upload CSV</button>
+    </nav>
+
+    <!-- Single Comment Panel -->
+    <section id="panel-single" class="card">
+      <form id="single-form">
+        <label for="comment-input" class="field-label">Enter a comment</label>
+        <textarea
+          id="comment-input"
+          rows="4"
+          placeholder="Type or paste a comment here..."
+          required
+        ></textarea>
+
+        <div class="sample-row">
+          <span class="muted">Try an example:</span>
+          <button type="button" class="chip" data-sample="The hotel was amazing! Friendly staff and super clean rooms.">Positive</button>
+          <button type="button" class="chip" data-sample="Terrible service. Waited an hour and the food arrived cold.">Negative</button>
+          <button type="button" class="chip" data-sample="Great location near the beach, though the Wi-Fi was slow.">Mixed</button>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="single-submit">Classify Comment</button>
+          <button type="button" class="btn-ghost" id="single-clear">Clear</button>
+        </div>
+      </form>
+
+      <div id="single-error" class="alert error hidden" role="alert"></div>
+
+      <div id="single-result" class="result-box hidden">
+        <div class="result-top">
+          <span id="single-badge" class="badge">POSITIVE</span>
+          <span id="single-confidence" class="confidence-text">99.5% confidence</span>
+        </div>
+        <div class="progress-track">
+          <div id="single-bar" class="progress-bar"></div>
+        </div>
+        <p id="single-echo" class="echo-text"></p>
+      </div>
+    </section>
+
+    <!-- CSV Upload Panel -->
+    <section id="panel-csv" class="card hidden">
+      <form id="csv-form">
+        <div class="csv-header-row">
+          <label for="csv-file" class="field-label">Upload a .csv file</label>
+          <a href="/api/sample-csv" class="link-btn" download>Download sample CSV</a>
+        </div>
+
+        <label class="dropzone" for="csv-file" id="csv-dropzone">
+          <input type="file" id="csv-file" accept=".csv" />
+          <span class="dropzone-title" id="file-label">Choose a .csv file or drag &amp; drop it here</span>
+          <span class="dropzone-hint">Supports UTF-8 CSVs with any comment column (up to 5 MB)</span>
+        </label>
+
+        <div id="column-picker-row" class="column-row hidden">
+          <div class="column-select-wrap">
+            <label for="csv-column" class="field-label">Comment column</label>
+            <select id="csv-column"></select>
+          </div>
+          <span id="csv-row-info" class="muted"></span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="csv-submit" disabled>Classify CSV</button>
+          <button type="button" class="btn-ghost" id="csv-clear">Reset</button>
+        </div>
+      </form>
+
+      <div id="csv-error" class="alert error hidden" role="alert"></div>
+
+      <div id="csv-results-section" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total</span>
+            <strong class="stat-value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-card positive">
+            <span class="stat-label">Positive</span>
+            <strong class="stat-value" id="stat-positive">0</strong>
+          </div>
+          <div class="stat-card negative">
+            <span class="stat-label">Negative</span>
+            <strong class="stat-value" id="stat-negative">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Positive Rate</span>
+            <strong class="stat-value" id="stat-rate">0%</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filter results">
+            <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+            <button type="button" class="filter-btn" data-filter="POSITIVE">Positive</button>
+            <button type="button" class="filter-btn" data-filter="NEGATIVE">Negative</button>
+          </div>
+          <button type="button" class="btn-secondary" id="download-csv-btn">Download Results CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Comment</th>
+                <th>Sentiment</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="csv-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
